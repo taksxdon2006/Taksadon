@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Resume | Thaksadon</title>
+<title>My Resume | Gohang</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -17,105 +17,19 @@
     scroll-behavior: smooth;
 }
 
-/* BACKGROUND */
 body {
     font-family: 'Prompt', sans-serif;
-    color: #34445c;
-    position: relative;
-    isolation: isolate;
+    color: #263653;
     background:
-        radial-gradient(ellipse at 12% 8%, #ffffff, transparent 38%),
-        radial-gradient(ellipse at 88% 28%, #c7e2ff88, transparent 42%),
-        linear-gradient(135deg, #edf7ff, #e5f1ff, #f4f8ff);
+        radial-gradient(ellipse at 8% 18%, rgba(72,145,255,.34), transparent 34%),
+        radial-gradient(ellipse at 92% 12%, rgba(31,210,218,.30), transparent 32%),
+        radial-gradient(ellipse at 80% 82%, rgba(153,112,255,.28), transparent 36%),
+        radial-gradient(ellipse at 15% 88%, rgba(83,190,255,.25), transparent 34%),
+        linear-gradient(135deg,#a9d3ff,#c8e5ff 48%,#c9c9ff);
+    background-attachment: fixed;
 }
 
-/* SNOW EFFECT */
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    inset: -120px 0 0;
-    pointer-events: none;
-    z-index: -1;
-    background-repeat: repeat;
-}
-
-body::before {
-    opacity: .72;
-    background-image:
-        radial-gradient(3px 3px at 25px 35px, white 98%, transparent),
-        radial-gradient(2px 2px at 95px 115px, white 98%, transparent),
-        radial-gradient(3px 3px at 175px 75px, white 98%, transparent),
-        radial-gradient(2px 2px at 245px 165px, white 98%, transparent),
-        radial-gradient(2px 2px at 315px 25px, white 98%, transparent);
-    background-size: 360px 220px;
-    animation: snowfall 16s linear infinite;
-}
-
-body::after {
-    opacity: .48;
-    background-image:
-        radial-gradient(4px 4px at 45px 65px, white 98%, transparent),
-        radial-gradient(3px 3px at 135px 155px, white 98%, transparent),
-        radial-gradient(2px 2px at 225px 45px, white 98%, transparent),
-        radial-gradient(3px 3px at 305px 125px, white 98%, transparent);
-    background-size: 420px 260px;
-    animation: snowfall 25s linear infinite;
-}
-
-@keyframes snowfall {
-    from {
-        background-position: 0 -220px;
-    }
-    to {
-        background-position: 80px 100vh;
-    }
-}
-
-nav, .container, footer {
-    position: relative;
-    z-index: 1;
-}
-
-/* NAVBAR */
-nav {
-    height: 65px;
-    background: rgba(255,255,255,.88);
-    backdrop-filter: blur(14px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 40px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 12px rgba(0,0,0,.04);
-}
-
-.logo {
-    color: #1976d2;
-    font-size: 20px;
-    font-weight: 700;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 30px;
-}
-
-nav a {
-    text-decoration: none;
-    color: #53647c;
-    font-size: 14px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: #1976d2;
-}
-
-/* MAIN */
+/* LAYOUT */
 .container {
     max-width: 1400px;
     margin: auto;
@@ -124,45 +38,44 @@ nav a:hover {
     grid-template-columns: 360px 1fr;
     gap: 25px;
     align-items: start;
+    position: relative;
+    left: -18px;
 }
 
 /* SIDEBAR */
 .sidebar {
     background:
-        radial-gradient(circle at 85% 8%, rgba(95,234,255,.20), transparent 30%),
-        linear-gradient(155deg, #18213f, #252c58, #3b326d);
-    color: #f5f7ff;
+        radial-gradient(circle at 85% 8%,rgba(95,234,255,.20),transparent 30%),
+        linear-gradient(155deg,#18213f,#252c58 52%,#3b326d);
+    color: white;
     padding: 35px 25px;
     border-radius: 22px;
     text-align: center;
     position: sticky;
-    top: 90px;
+    top: 30px;
     border: 1px solid rgba(255,255,255,.14);
     box-shadow: 0 22px 55px rgba(30,42,87,.22);
     overflow: hidden;
+    animation: sidebarEnter .85s ease both;
 }
 
 .sidebar::before {
-    content: "";
+    content: "🎅";
     display: block;
-    width: 72px;
-    height: 4px;
-    margin: -12px auto 24px;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #65e6ef, #a99bff);
-    box-shadow: 0 0 18px rgba(101,230,239,.55);
+    font-size: 29px;
+    margin: -14px auto 10px;
+    animation: santaBob 3s ease-in-out infinite;
 }
 
 .profile {
-    width: 115px;
-    height: 115px;
+    width: 130px;
+    height: 130px;
     border-radius: 50%;
     border: 5px solid white;
     object-fit: cover;
     margin-bottom: 15px;
-    background: #eaf4ff;
-    box-shadow: 0 0 0 7px rgba(255,255,255,.08),
-                0 12px 28px rgba(0,0,0,.18);
+    box-shadow: 0 0 0 7px rgba(255,255,255,.08);
+    animation: profileFloat 4s ease-in-out infinite;
 }
 
 .sidebar h2 {
@@ -173,14 +86,13 @@ nav a:hover {
 
 .job {
     font-size: 14px;
-    font-weight: 500;
-    margin-bottom: 25px;
     color: #bfeaff;
+    margin-bottom: 25px;
 }
 
 .line {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(170,220,255,.55), transparent);
+    background: linear-gradient(90deg,transparent,rgba(170,220,255,.55),transparent);
     margin: 20px 0;
 }
 
@@ -190,7 +102,7 @@ nav a:hover {
 
 .info p {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 13px;
     margin: 17px 0;
     font-size: 14px;
@@ -200,8 +112,10 @@ nav a:hover {
 
 .info i {
     width: 17px;
-    text-align: center;
     color: #78e7f2;
+    text-align: center;
+    margin-top: 5px;
+    flex-shrink: 0;
 }
 
 .social {
@@ -209,11 +123,6 @@ nav a:hover {
     justify-content: center;
     gap: 15px;
     margin-top: 15px;
-}
-
-.sidebar h4 {
-    color: #d8eaff;
-    letter-spacing: 1px;
 }
 
 .social a {
@@ -228,52 +137,120 @@ nav a:hover {
     color: white;
     text-decoration: none;
     transition: .3s;
-    backdrop-filter: blur(8px);
 }
 
 .social a:hover {
     background: #79e6ee;
     color: #20264b;
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(121,230,238,.25);
+    transform: translateY(-5px) rotate(6deg) scale(1.08);
 }
 
-/* CONTENT */
+.side-menu {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.side-menu h4 {
+    color: #d8eaff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.side-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.side-menu a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    color: #e3eaff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .25s;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.07);
+}
+
+.side-menu a i {
+    width: 18px;
+    color: #78e7f2;
+    text-align: center;
+}
+
+.side-menu a:hover {
+    color: #20264b;
+    background: #79e6ee;
+    transform: translateX(5px);
+}
+
+/* CONTENT CARDS */
 .content {
     display: flex;
     flex-direction: column;
     gap: 25px;
+    animation: contentEnter .8s .12s ease both;
 }
 
 .card {
-    background: white;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,250,255,.96));
+    border: 1px solid rgba(255,255,255,.92);
     border-radius: 20px;
     padding: 30px;
-    border: 1px solid rgba(255,255,255,.85);
-    box-shadow: 0 12px 32px rgba(66,112,164,.075);
+    box-shadow: 0 8px 24px rgba(40,82,145,.10);
     scroll-margin-top: 85px;
-    transition: transform .28s ease, box-shadow .28s ease;
+    transition: transform .28s,box-shadow .28s;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,#20c6d5,#438cf0,#9874ec);
+}
+
+.card::after {
+    content: "🎅";
+    position: absolute;
+    top: 13px;
+    right: 19px;
+    font-size: 24px;
+    animation: santaBob 3.6s ease-in-out infinite;
+    pointer-events: none;
 }
 
 .card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 18px 38px rgba(66,112,164,.13);
+    transform: translateY(-5px) scale(1.006);
+    box-shadow: 0 18px 38px rgba(66,112,164,.16);
 }
 
 .card-title {
     font-size: 23px;
-    color: #2879bd;
+    color: #286bd0;
     border-bottom: 2px solid #e0efff;
-    padding-bottom: 12px;
+    padding: 0 38px 12px 0;
     margin-bottom: 23px;
 }
 
 .card-title i {
+    color: #18aebe;
     margin-right: 8px;
 }
 
 .card h3 {
-    font-size: 20px;
+    font-size: 23px;
     margin-bottom: 5px;
     color: #34445c;
 }
@@ -291,7 +268,7 @@ nav a:hover {
 
 /* TIMELINE */
 .timeline {
-    border-left: 3px solid #9bcdf4;
+    border-left: 3px solid #78b8ed;
     margin-left: 10px;
     padding-left: 20px;
 }
@@ -313,8 +290,8 @@ nav a:hover {
     width: 13px;
     height: 13px;
     border-radius: 50%;
-    background: #1976d2;
-    box-shadow: 0 0 0 5px rgba(53,145,216,.12);
+    background: #35b9d0;
+    box-shadow: 0 0 0 5px rgba(53,185,208,.16);
 }
 
 /* SKILLS */
@@ -325,23 +302,30 @@ nav a:hover {
 }
 
 .skill {
-    background: linear-gradient(135deg, #f2f8ff, #eaf4ff);
+    background: linear-gradient(135deg,#e7f7ff,#edf0ff 58%,#f5edff);
+    border: 1px solid rgba(123,166,235,.34);
     padding: 15px;
     border-radius: 12px;
-    color: #426080;
+    color: #31527e;
     font-size: 14px;
-    border: 1px solid #e1efff;
     transition: .2s;
 }
 
-.skill:hover {
-    transform: translateY(-3px);
-    background: #e3f2ff;
+.skill:nth-child(3n+2) {
+    background: linear-gradient(135deg,#e4fbf7,#eaf4ff);
+}
+
+.skill:nth-child(3n) {
+    background: linear-gradient(135deg,#f0eaff,#eaf0ff);
 }
 
 .skill i {
-    color: #1976d2;
+    color: #2878e7;
     margin-right: 8px;
+}
+
+.skill:hover {
+    transform: translateY(-5px) scale(1.025);
 }
 
 .tags {
@@ -351,12 +335,18 @@ nav a:hover {
 }
 
 .tag {
-    background: #e8f3ff;
-    border: 1px solid #d7eaff;
-    color: #1976d2;
+    color: #315b9b;
+    background: linear-gradient(135deg,#e6f5ff,#eeeaff);
+    border: 1px solid rgba(115,151,226,.32);
     padding: 7px 15px;
     border-radius: 20px;
     font-size: 13px;
+    transition: .22s;
+}
+
+.tag:hover {
+    transform: translateY(-4px) scale(1.04);
+    background: #d8ebff;
 }
 
 /* CONTACT */
@@ -376,13 +366,150 @@ nav a:hover {
 footer {
     text-align: center;
     padding: 25px;
-    color: #8795a5;
+    color: #526b91;
     font-size: 13px;
 }
 
+/* SNOW */
+.snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+.snow::before,
+.snow::after {
+    content: "";
+    position: absolute;
+    inset: -100% 0 0;
+    background-repeat: repeat;
+    will-change: transform;
+}
+
+.snow::before {
+    opacity: .88;
+    background-image:
+        radial-gradient(2px 2px at 25px 35px,#fff 98%,transparent),
+        radial-gradient(3px 3px at 95px 115px,#fff 98%,transparent),
+        radial-gradient(2px 2px at 175px 75px,#fff 98%,transparent),
+        radial-gradient(3px 3px at 245px 165px,#fff 98%,transparent),
+        radial-gradient(2px 2px at 315px 25px,#fff 98%,transparent);
+    background-size: 380px 230px;
+    animation: snowFall 12s linear infinite;
+}
+
+.snow::after {
+    opacity: .82;
+    background-image:
+        radial-gradient(5px 5px at 45px 65px,#fff 98%,transparent),
+        radial-gradient(6px 6px at 135px 155px,#fff 98%,transparent),
+        radial-gradient(4px 4px at 225px 45px,#fff 98%,transparent),
+        radial-gradient(7px 7px at 305px 125px,#fff 98%,transparent);
+    background-size: 440px 270px;
+    animation: snowFall 19s linear infinite;
+}
+
+@keyframes snowFall {
+    from { transform: translate3d(0,0,0); }
+    to { transform: translate3d(55px,100vh,0); }
+}
+
+/* CHRISTMAS DECORATIONS */
+.xmas-decoration {
+    position: fixed;
+    z-index: 2;
+    pointer-events: none;
+    font-size: 24px;
+    animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.xmas-decoration.one {
+    top: 18px;
+    right: 24px;
+}
+
+.xmas-decoration.two {
+    bottom: 20px;
+    left: 22px;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: .65; transform: translateY(0) rotate(-5deg); }
+    50% { opacity: 1; transform: translateY(-5px) rotate(7deg); }
+}
+
+@keyframes santaBob {
+    0%,100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-5px) rotate(4deg); }
+}
+
+@keyframes sidebarEnter {
+    from { opacity: 0; transform: translateX(-28px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes profileFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@keyframes contentEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* SANTA PARADE BETWEEN CARDS */
+.content {
+    gap: 0;
+}
+
+.xmas-gap-lane {
+    height: 30px;
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 30px;
+    pointer-events: none;
+}
+
+.xmas-gap-parade {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    white-space: nowrap;
+    font-size: 21px;
+    line-height: 1;
+    animation: sleighAcross 9s linear infinite;
+}
+
+.xmas-gap-parade span {
+    display: inline-block;
+    animation: giftBounce .65s ease-in-out infinite alternate;
+}
+
+.xmas-gap-parade span:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.xmas-gap-parade span:nth-child(3) {
+    animation-delay: .24s;
+}
+
+@keyframes sleighAcross {
+    from { transform: translate(-110%,-50%); }
+    to { transform: translate(calc(100vw + 110%),-50%); }
+}
+
+@keyframes giftBounce {
+    from { translate: 0 0; }
+    to { translate: 0 -3px; }
+}
+
 /* RESPONSIVE */
-@media(max-width: 900px) {
+@media(max-width:900px) {
     .container {
+        left: 0;
         grid-template-columns: 1fr;
         padding: 25px 18px;
     }
@@ -391,32 +518,22 @@ footer {
         position: static;
     }
 
-    nav {
-        padding: 0 18px;
+    .xmas-gap-lane {
+        height: 24px;
+        flex-basis: 24px;
     }
 
-    nav ul {
-        gap: 12px;
+    .xmas-gap-parade {
+        font-size: 18px;
+        animation-duration: 8s;
     }
 
-    nav a {
-        font-size: 11px;
+    body {
+        background-attachment: scroll;
     }
 }
 
-@media(max-width: 500px) {
-    .logo {
-        font-size: 16px;
-    }
-
-    nav ul {
-        gap: 9px;
-    }
-
-    nav a {
-        font-size: 10px;
-    }
-
+@media(max-width:500px) {
     .card {
         padding: 22px 18px;
     }
@@ -426,18 +543,13 @@ footer {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    body::before,
-    body::after {
-        animation: none;
-    }
-
-    .card, .skill {
-        transition: none;
-    }
-
-    .card:hover, .skill:hover {
-        transform: none;
+@media(prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }
 </style>
@@ -445,25 +557,16 @@ footer {
 
 <body>
 
-<nav>
-    <div class="logo">MY RESUME.</div>
-    <ul>
-        <li><a href="#about">เกี่ยวกับฉัน</a></li>
-        <li><a href="#education">การศึกษา</a></li>
-        <li><a href="#experience">ประสบการณ์</a></li>
-        <li><a href="#skills">ทักษะ</a></li>
-        <li><a href="#contact">ติดต่อ</a></li>
-    </ul>
-</nav>
+<div class="snow" aria-hidden="true"></div>
+<div class="xmas-decoration one" aria-hidden="true">🎄✨</div>
+<div class="xmas-decoration two" aria-hidden="true">🎁⭐</div>
 
 <div class="container">
 
-    <!-- LEFT SIDEBAR -->
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
-        <img class="profile"
-             src="https://placehold.co/200x200/eaf4ff/1976d2?text=Profile"
-             alt="Profile">
+        <img class="profile" src="profile.webp" alt="Profile">
 
         <h2>ทักษดนย์<br>เนียมสุคนธ์สกุล</h2>
         <div class="job">Student / Web Developer</div>
@@ -471,10 +574,10 @@ footer {
         <div class="line"></div>
 
         <div class="info">
-            <p><i class="fa-regular fa-calendar"></i> วันเกิด : กรุณาระบุ</p>
-            <p><i class="fa-solid fa-location-dot"></i> ที่อยู่ : นครราชสีมา</p>
-            <p><i class="fa-solid fa-phone"></i> 08X-XXX-XXXX</p>
-            <p><i class="fa-regular fa-envelope"></i> your@email.com</p>
+            <p><i class="fa-regular fa-calendar"></i> วันเกิด : 31/07/2006</p>
+            <p><i class="fa-solid fa-location-dot"></i> ที่อยู่ : Escent Nakhon Ratchasima 988/75 ตำบลในเมือง อำเภอเมืองนครราชสีมา 30000</p>
+            <p><i class="fa-solid fa-phone"></i> 0945136487</p>
+            <p><i class="fa-regular fa-envelope"></i> 1taksadon@gmail.com</p>
             <p><i class="fa-regular fa-user"></i> นักศึกษา</p>
         </div>
 
@@ -483,30 +586,44 @@ footer {
         <h4>SOCIAL MEDIA</h4>
 
         <div class="social">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.facebook.com/taksadon.neamsukonsakul" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/taks_don/" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-instagram"></i>
+            </a>
+        </div>
+
+        <div class="line"></div>
+
+        <div class="side-menu">
+            <h4>MENU</h4>
+            <ul>
+                <li><a href="#about"><i class="fa-solid fa-user"></i> เกี่ยวกับฉัน</a></li>
+                <li><a href="#education"><i class="fa-solid fa-graduation-cap"></i> การศึกษา</a></li>
+                <li><a href="#experience"><i class="fa-solid fa-briefcase"></i> ประสบการณ์</a></li>
+                <li><a href="#skills"><i class="fa-solid fa-code"></i> ทักษะ</a></li>
+                <li><a href="#contact"><i class="fa-solid fa-address-card"></i> ติดต่อ</a></li>
+            </ul>
         </div>
 
     </aside>
 
-    <!-- RIGHT CONTENT -->
+    <!-- MAIN CONTENT -->
     <main class="content">
 
-        <!-- ABOUT -->
         <section class="card" id="about">
             <h2 class="card-title">
                 <i class="fa-solid fa-circle-user"></i>
                 เกี่ยวกับฉัน
             </h2>
-
-            <h3>สวัสดี! ผมชื่อ ทักษดนย์</h3>
+            <h3>สวัสดีครับ ผมชื่อโกฮัง</h3>
             <p>
-                เป็นนักศึกษาที่สนใจเกี่ยวกับเกมมากที่สุดเพราะเล่นเกมเก่งเป็นทางที่ถนัดเป็นทุนเดิม
+                เป็นนักศึกษาที่สนใจเกี่ยวกับเกมมากที่สุด
+                เพราะเล่นเกมเก่งเป็นทางที่ถนัดเป็นทุนเดิม
             </p>
         </section>
 
-        <!-- EDUCATION -->
         <section class="card" id="education">
             <h2 class="card-title">
                 <i class="fa-solid fa-graduation-cap"></i>
@@ -514,7 +631,6 @@ footer {
             </h2>
 
             <div class="timeline">
-
                 <div class="timeline-item">
                     <h3>ระดับปริญญาตรี</h3>
                     <p class="highlight">ปัจจุบัน</p>
@@ -526,11 +642,9 @@ footer {
                     <p class="highlight">ก่อนเข้าศึกษาต่อระดับมหาวิทยาลัย</p>
                     <p>โรงเรียนละหานทรายรัชดาภิเษก</p>
                 </div>
-
             </div>
         </section>
 
-        <!-- EXPERIENCE -->
         <section class="card" id="experience">
             <h2 class="card-title">
                 <i class="fa-solid fa-briefcase"></i>
@@ -538,12 +652,14 @@ footer {
             </h2>
 
             <div class="timeline">
-
                 <div class="timeline-item">
                     <h3>Personal Portfolio Website</h3>
-                    <p class="highlight">ผลงานแข่งRov</p>
+                    <p class="highlight">ผลงานแข่ง ROV</p>
                     <p>
-                        รอบ16 valor city ภาคกลาง l Champ week7 gamepoint l รอบ4ทีม shzz guild l รอบ4ทีม 4ราชมงคล
+                        รอบ 16 Valor City ภาคกลาง |
+                        Champ Week 7 Gamepoint |
+                        รอบ 4 ทีม SHZZ Guild |
+                        รอบ 4 ทีม 4 ราชมงคล
                     </p>
                 </div>
 
@@ -555,11 +671,9 @@ footer {
                         ใช้งานง่าย และรองรับอุปกรณ์หลายขนาด
                     </p>
                 </div>
-
             </div>
         </section>
 
-        <!-- SKILLS -->
         <section class="card" id="skills">
             <h2 class="card-title">
                 <i class="fa-solid fa-code"></i>
@@ -567,21 +681,10 @@ footer {
             </h2>
 
             <div class="skills">
-                <div class="skill">
-                    <i class="fa-brands fa-html5"></i> เล่นเกมเก่ง
-                </div>
-
-                <div class="skill">
-                    <i class="fa-brands fa-css3-alt"></i> เล่นกีฬา
-                </div>
-
-                <div class="skill">
-                    <i class="fa-brands fa-js"></i> ขับรถเก่ง
-                </div>
-
-                <div class="skill">
-                    <i class="fa-brands fa-bootstrap"></i> ทำอาหารเก่่ง
-                </div>
+                <div class="skill"><i class="fa-solid fa-gamepad"></i> เล่นเกมเก่ง</div>
+                <div class="skill"><i class="fa-solid fa-dumbbell"></i> เล่นกีฬา</div>
+                <div class="skill"><i class="fa-solid fa-car"></i> ขับรถเก่ง</div>
+                <div class="skill"><i class="fa-solid fa-utensils"></i> ทำอาหารเก่ง</div>
             </div>
 
             <br>
@@ -589,15 +692,17 @@ footer {
             <br>
 
             <div class="tags">
-                <span class="tag">Problem Solving</span>
-                <span class="tag">Teamwork</span>
-                <span class="tag">Creativity</span>
-                <span class="tag">Self Learning</span>
-                <span class="tag">Communication</span>
+                <span class="tag">🎮 เล่นเกมเก่ง</span>
+                <span class="tag">🏋️ เล่นกีฬาได้ดี</span>
+                <span class="tag">🚗 ขับรถได้</span>
+                <span class="tag">🍳 ทำอาหารได้</span>
+                <span class="tag">💬 สื่อสารกับผู้อื่นได้ดี</span>
+                <span class="tag">🤝 ทำงานเป็นทีมได้</span>
+                <span class="tag">⏰ ตรงต่อเวลา</span>
+                <span class="tag">🧠 แก้ไขปัญหาเฉพาะหน้าได้ดี</span>
             </div>
         </section>
 
-        <!-- CONTACT -->
         <section class="card" id="contact">
             <h2 class="card-title">
                 <i class="fa-solid fa-address-card"></i>
@@ -613,7 +718,6 @@ footer {
                 <i class="fa-solid fa-phone"></i>
                 <span>0945136487</span>
             </div>
-
         </section>
 
     </main>
@@ -622,6 +726,62 @@ footer {
 <footer>
     © 2026 Taksadon Niemsukonsakul | My Personal Resume
 </footer>
+
+<script>
+// Create Santa's sleigh parade in the gaps between cards
+(function () {
+    const content = document.querySelector('.content');
+    if (!content) return;
+
+    const cards = Array.from(content.querySelectorAll(':scope > .card'));
+
+    cards.slice(0, -1).forEach((card, index) => {
+        const lane = document.createElement('div');
+        lane.className = 'xmas-gap-lane';
+        lane.setAttribute('aria-hidden', 'true');
+
+        const parade = document.createElement('div');
+        parade.className = 'xmas-gap-parade';
+        parade.innerHTML =
+            '<span>🦌</span><span>🛷</span><span>🎅</span>　🎁　✨';
+
+        parade.style.animationDelay = (-index * 2.1) + 's';
+
+        lane.appendChild(parade);
+        card.after(lane);
+    });
+})();
+
+// Reveal cards when scrolling
+(function () {
+    const cards = document.querySelectorAll('.content .card');
+
+    if (!('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(25px)';
+        card.style.transition =
+            'opacity .7s ease, transform .7s ease';
+        card.style.transitionDelay = (index % 2) * 90 + 'ms';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    cards.forEach(card => observer.observe(card));
+})();
+</script>
 
 </body>
 </html>
