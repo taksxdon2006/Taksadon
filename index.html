@@ -29,7 +29,199 @@ body {
     background-attachment: fixed;
 }
 
+/* =================================
+   SANTA LOADING SCREEN
+================================= */
+
+#page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%,rgba(32,198,213,.35),transparent 35%),
+        radial-gradient(circle at 85% 20%,rgba(67,140,240,.35),transparent 35%),
+        radial-gradient(circle at 75% 85%,rgba(152,116,236,.38),transparent 38%),
+        linear-gradient(135deg,#a9d3ff,#c8e5ff 48%,#c9c9ff);
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+#page-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-card {
+    position: relative;
+    z-index: 2;
+    width: min(88%,380px);
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 25px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid white;
+    box-shadow: 0 20px 60px rgba(60,100,170,.2);
+    backdrop-filter: blur(14px);
+}
+
+.loader-logo {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg,#20aeca,#438cf0,#9874ec);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: loaderPulse 1.6s ease-in-out infinite;
+}
+
+.loader-subtitle {
+    color: #526b91;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.loader-ring {
+    width: 58px;
+    height: 58px;
+    margin: 23px auto;
+    border: 5px solid #438cf030;
+    border-top-color: #20c6d5;
+    border-right-color: #438cf0;
+    border-bottom-color: #9874ec;
+    border-radius: 50%;
+    animation: loaderSpin .9s linear infinite;
+}
+
+.loader-message {
+    color: #526b91;
+    font-size: 13px;
+}
+
+.loader-progress {
+    height: 8px;
+    background: #e4edff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 17px;
+}
+
+.loader-progress-bar {
+    height: 100%;
+    width: 35%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#20c6d5,#438cf0,#9874ec);
+    animation: loaderProgress 1.5s ease-in-out infinite;
+}
+
+.loader-percent {
+    margin-top: 9px;
+    color: #438cf0;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* SANTA RIDING REINDEER */
+
+.santa-loader-ride {
+    position: absolute;
+    left: -230px;
+    bottom: 12%;
+    z-index: 3;
+    white-space: nowrap;
+    font-size: 48px;
+    animation: santaLoaderRide 6s linear infinite;
+    filter: drop-shadow(0 5px 8px rgba(40,90,160,.2));
+}
+
+.santa-loader-ride .santa {
+    display: inline-block;
+    transform: translateY(-13px) rotate(-8deg);
+}
+
+.santa-loader-ride .deer {
+    display: inline-block;
+    font-size: 58px;
+    animation: deerBounce .3s ease-in-out infinite alternate;
+}
+
+/* LOADING SNOW */
+
+.loader-snow {
+    position: absolute;
+    top: -30px;
+    color: white;
+    font-size: 22px;
+    animation: loaderSnowFall 5s linear infinite;
+    pointer-events: none;
+}
+
+.loader-snow.snow1 { left: 15%; animation-delay: 0s; }
+.loader-snow.snow2 { left: 45%; animation-delay: 1.5s; }
+.loader-snow.snow3 { left: 75%; animation-delay: 2.5s; }
+.loader-snow.snow4 { left: 90%; animation-delay: .8s; }
+
+.loader-star {
+    position: absolute;
+    font-size: 23px;
+    opacity: .8;
+    animation: loaderFloat 3s ease-in-out infinite;
+}
+
+.loader-star.one { top: 15%; left: 15%; }
+.loader-star.two { top: 23%; right: 14%; animation-delay: .7s; }
+.loader-star.three { bottom: 17%; left: 20%; animation-delay: 1.2s; }
+.loader-star.four { bottom: 20%; right: 17%; animation-delay: .4s; }
+
+/* LOADING ANIMATIONS */
+
+@keyframes loaderSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes loaderPulse {
+    0%,100% { transform: scale(1); opacity: .8; }
+    50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes loaderProgress {
+    from { transform: translateX(-110%); }
+    to { transform: translateX(300%); }
+}
+
+@keyframes santaLoaderRide {
+    0% { left: -230px; transform: translateY(0); }
+    25% { transform: translateY(-10px); }
+    50% { transform: translateY(0); }
+    75% { transform: translateY(-10px); }
+    100% { left: 110%; transform: translateY(0); }
+}
+
+@keyframes deerBounce {
+    from { transform: translateY(0) rotate(-4deg); }
+    to { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes loaderSnowFall {
+    from { transform: translateY(-30px) rotate(0); opacity: 0; }
+    15% { opacity: 1; }
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes loaderFloat {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-13px) rotate(8deg); }
+}
+
 /* LAYOUT */
+
 .container {
     max-width: 1400px;
     margin: auto;
@@ -43,6 +235,7 @@ body {
 }
 
 /* SIDEBAR */
+
 .sidebar {
     background:
         radial-gradient(circle at 85% 8%,rgba(95,234,255,.20),transparent 30%),
@@ -192,6 +385,7 @@ body {
 }
 
 /* CONTENT CARDS */
+
 .content {
     display: flex;
     flex-direction: column;
@@ -267,6 +461,7 @@ body {
 }
 
 /* TIMELINE */
+
 .timeline {
     border-left: 3px solid #78b8ed;
     margin-left: 10px;
@@ -295,6 +490,7 @@ body {
 }
 
 /* SKILLS */
+
 .skills {
     display: grid;
     grid-template-columns: repeat(2,1fr);
@@ -350,6 +546,7 @@ body {
 }
 
 /* CONTACT */
+
 .contact-box {
     display: flex;
     gap: 15px;
@@ -371,6 +568,7 @@ footer {
 }
 
 /* SNOW */
+
 .snow {
     position: fixed;
     inset: 0;
@@ -417,6 +615,7 @@ footer {
 }
 
 /* CHRISTMAS DECORATIONS */
+
 .xmas-decoration {
     position: fixed;
     z-index: 2;
@@ -461,6 +660,7 @@ footer {
 }
 
 /* SANTA PARADE BETWEEN CARDS */
+
 .content {
     gap: 0;
 }
@@ -507,6 +707,7 @@ footer {
 }
 
 /* RESPONSIVE */
+
 @media(max-width:900px) {
     .container {
         left: 0;
@@ -541,6 +742,19 @@ footer {
     .skills {
         grid-template-columns: 1fr;
     }
+
+    .loader-logo {
+        font-size: 32px;
+    }
+
+    .santa-loader-ride {
+        bottom: 9%;
+        font-size: 38px;
+    }
+
+    .santa-loader-ride .deer {
+        font-size: 47px;
+    }
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -557,6 +771,55 @@ footer {
 
 <body>
 
+<!-- =================================
+     LOADING SCREEN
+================================= -->
+
+<div id="page-loader" aria-label="กำลังโหลดเว็บไซต์">
+
+    <div class="loader-snow snow1">❄</div>
+    <div class="loader-snow snow2">❄</div>
+    <div class="loader-snow snow3">❄</div>
+    <div class="loader-snow snow4">❄</div>
+
+    <div class="loader-star one">✨</div>
+    <div class="loader-star two">💎</div>
+    <div class="loader-star three">⭐</div>
+    <div class="loader-star four">❄️</div>
+
+    <div class="loader-card">
+        <div class="loader-logo">GOHANG</div>
+
+        <div class="loader-subtitle">
+            WELCOME TO MY RESUME
+        </div>
+
+        <div class="loader-ring"></div>
+
+        <div class="loader-message">
+            กำลังเตรียมเว็บไซต์ของคุณ...
+        </div>
+
+        <div class="loader-progress">
+            <div class="loader-progress-bar"></div>
+        </div>
+
+        <div class="loader-percent">
+            PLEASE WAIT...
+        </div>
+    </div>
+
+    <!-- SANTA RIDING REINDEER -->
+    <div class="santa-loader-ride" aria-hidden="true">
+        <span class="santa">🎅</span>
+        <span class="deer">🦌</span>
+        ✨ 🎁
+    </div>
+
+</div>
+
+<!-- SNOW AND CHRISTMAS DECORATIONS -->
+
 <div class="snow" aria-hidden="true"></div>
 <div class="xmas-decoration one" aria-hidden="true">🎄✨</div>
 <div class="xmas-decoration two" aria-hidden="true">🎁⭐</div>
@@ -564,9 +827,10 @@ footer {
 <div class="container">
 
     <!-- SIDEBAR -->
+
     <aside class="sidebar">
 
-        <img class="profile" src="./profile.jpg" alt="Profile">
+        <img class="profile" src="https://taksxdon2006.github.io/Taksadon/profile.jpg" alt="Profile">
 
         <h2>ทักษดนย์<br>เนียมสุคนธ์สกุล</h2>
         <div class="job">Student / Web Developer</div>
@@ -610,6 +874,7 @@ footer {
     </aside>
 
     <!-- MAIN CONTENT -->
+
     <main class="content">
 
         <section class="card" id="about">
@@ -728,7 +993,29 @@ footer {
 </footer>
 
 <script>
-// Create Santa's sleigh parade in the gaps between cards
+
+/* =================================
+   LOADING SCREEN
+================================= */
+
+window.addEventListener("load", function () {
+    const loader = document.getElementById("page-loader");
+
+    if (loader) {
+        setTimeout(function () {
+            loader.classList.add("hide");
+
+            setTimeout(function () {
+                loader.remove();
+            }, 850);
+        }, 1200);
+    }
+});
+
+/* =================================
+   CREATE SANTA PARADE BETWEEN CARDS
+================================= */
+
 (function () {
     const content = document.querySelector('.content');
     if (!content) return;
@@ -752,7 +1039,10 @@ footer {
     });
 })();
 
-// Reveal cards when scrolling
+/* =================================
+   REVEAL CARDS WHEN SCROLLING
+================================= */
+
 (function () {
     const cards = document.querySelectorAll('.content .card');
 
@@ -781,6 +1071,7 @@ footer {
 
     cards.forEach(card => observer.observe(card));
 })();
+
 </script>
 
 </body>
